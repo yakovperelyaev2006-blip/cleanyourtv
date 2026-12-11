@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- ===== APPEARANCE ===== -->
+    <PreferenceCategory
+        android:title="@string/settings_category_appearance"
+        android:key="cat_appearance">
+        
+        <Preference
+            android:key="pref_theme"
+            android:title="@string/pref_theme_title"
+            android:summary="@string/pref_theme_summary"
+            android:icon="@drawable/ic_theme" />
+            
+        <Preference
+            android:key="pref_wallpaper"
+            android:title="@string/pref_wallpaper_title"
+            android:summary="@string/pref_wallpaper_summary"
+            android:icon="@drawable/ic_wallpaper" />
+            
+        <Preference
+            android:key="pref_dock_style"
+            android:title="@string/pref_dock_style_title"
+            android:summary="@string/pref_dock_style_summary"
+            android:icon="@drawable/ic_dock" />
+            
+        <Preference
+            android:key="pref_font_scale"
+            android:title="@string/pref_font_scale_title"
+            android:summary="@string/pref_font_scale_summary"
+            android:icon="@drawable/ic_font" />
+            
+    </PreferenceCategory>
+
+    <!-- ===== DOCK ===== -->
+    <PreferenceCategory
+        android:title="@string/settings_category_dock"
+        android:key="cat_dock">
+        
+        <Preference
+            android:key="pref_dock_apps"
+            android:title="@string/pref_dock_apps_title"
+            android:summary="@string/pref_dock_apps_summary"
+            android:icon="@drawable/ic_dock_edit" />
+            
+        <ListPreference
+            android:key="pref_dock_slots"
+            android:title="@string/pref_dock_slots_title"
+            android:summary="@string/pref_dock_slots_summary"
+            android:entries="@array/dock_slots_entries"
+            android:entryValues="@array/dock_slots_values"
+            android:defaultValue="4"
+            android:icon="@drawable/ic_grid" />
+            
+        <SwitchPreferenceCompat
+            android:key="pref_dock_autofill"
+            android:title="@string/pref_dock_autofill_title"
+            android:summary="@string/pref_dock_autofill_summary"
+            android:defaultValue="true"
+            android:icon="@drawable/ic_autofill" />
+            
+    </PreferenceCategory>
+
+    <!-- ===== TIME & DATE ===== -->
+    <PreferenceCategory
+        android:title="@string/settings_category_time_date"
+        android:key="cat_time_date">
+        
+        <ListPreference
+            android:key="pref_clock_format"
+            android:title="@string/pref_clock_format_title"
+            android:summary="@string/pref_clock_format_summary"
+            android:entries="@array/clock_format_entries"
+            android:entryValues="@array/clock_format_values"
+            android:defaultValue="system"
+            android:icon="@drawable/ic_clock" />
+            
+        <SwitchPreferenceCompat
+            android:key="pref_show_seconds"
+            android:title="@string/pref_show_seconds_title"
+            android:summary="@string/pref_show_seconds_summary"
+            android:defaultValue="false"
+            android:icon="@drawable/ic_seconds" />
+            
+        <ListPreference
+            android:key="pref_date_format"
+            android:title="@string/pref_date_format_title"
+            android:summary="@string/pref_date_format_summary"
+            android:entries="@array/date_format_entries"
+            android:entryValues="@array/date_format_values"
+            android:defaultValue="EEEE d MMMM"
+            android:icon="@drawable/ic_calendar" />
+            
+        <Preference
+            android:key="pref_timezone"
+            android:title="@string/pref_timezone_title"
+            android:summary="@string/pref_timezone_summary"
+            android:icon="@drawable/ic_timezone" />
+            
+    </PreferenceCategory>
+
+    <!-- ===== WEATHER ===== -->
+    <PreferenceCategory
+        android:title="@string/settings_category_weather"
+        android:key="cat_weather">
+        
+        <ListPreference
+            android:key="pref_weather_provider"
+            android:title="@string/pref_weather_provider_title"
+            android:summary="@string/pref_weather_provider_summary"
+            android:entries="@array/weather_provider_entries"
+            android:entryValues="@array/weather_provider_values"
+            android:defaultValue="none"
+            android:icon="@drawable/ic_weather" />
+            
+        <Preference
+            android:key="pref_weather_api_key"
+            android:title="@string/pref_weather_api_key_title"
+            android:summary="@string/pref_weather_api_key_summary"
+            android:icon="@drawable/ic_api_key"
+            android:dependency="pref_weather_provider" />
+            
+        <Preference
+            android:key="pref_weather_location"
+            android:title="@string/pref_weather_location_title"
+            android:summary="@string/pref_weather_location_summary"
+            android:icon="@drawable/ic_location"
+            android:dependency="pref_weather_provider" />
+            
+        <ListPreference
+            android:key="pref_weather_units"
+            android:title="@string/pref_weather_units_title"
+            android:summary="@string/pref_weather_units_summary"
+            android:entries="@array/weather_units_entries"
+            android:entryValues="@array/weather_units_values"
+            android:defaultValue="metric"
+            android:icon="@drawable/ic_units"
+            android:dependency="pref_weather_provider" />
+            
+        <ListPreference
+            android:key="pref_weather_interval"
+            android:title="@string/pref_weather_interval_title"
+            android:summary="@string/pref_weather_interval_summary"
+            android:entries="@array/weather_interval_entries"
+            android:entryValues="@array/weather_interval_values"
+            android:defaultValue="30"
+            android:icon="@drawable/ic_refresh"
+            android:dependency="pref_weather_provider" />
+            
+        <MultiSelectListPreference
+            android:key="pref_weather_show"
+            android:title="@string/pref_weather_show_title"
+            android:summary="@string/pref_weather_show_summary"
+            android:entries="@array/weather_show_entries"
+            android:entryValues="@array/weather_show_values"
+            android:defaultValue="@array/weather_show_default"
+            android:icon="@drawable/ic_visibility"
+            android:dependency="pref_weather_provider" />
+            
+    </PreferenceCategory>
+
+    <!-- ===== NAVIGATION ===== -->
+    <PreferenceCategory
+        android:title="@string/settings_category_navigation"
+        android:key="cat_navigation">
+        
+        <ListPreference
+            android:key="pref_focus_speed"
+            android:title="@string/pref_focus_speed_title"
+            android:summary="@string/pref_focus_speed_summary"
+            android:entries="@array/focus_speed_entries"
+            android:entryValues="@array/focus_speed_values"
+            android:defaultValue="normal"
+            android:icon="@drawable/ic_speed" />
+            
+        <SwitchPreferenceCompat
+            android:key="pref_focus_overshoot"
+            android:title="@string/pref_focus_overshoot_title"
+            android:summary="@string/pref_focus_overshoot_summary"
+            android:defaultValue="true"
+            android:icon="@drawable/ic_overshoot" />
+            
+        <Preference
+            android:key="pref_key_repeat"
+            android:title="@string/pref_key_repeat_title"
+            android:summary="@string/pref_key_repeat_summary"
+            android:icon="@drawable/ic_repeat" />
+            
+        <Preference
+            android:key="pref_quick_access"
+            android:title="@string/pref_quick_access_title"
+            android:summary="@string/pref_quick_access_summary"
+            android:icon="@drawable/ic_remote" />
+            
+        <Preference
+            android:key="pref_accessibility"
+            android:title="@string/pref_accessibility_title"
+            android:summary="@string/pref_accessibility_summary"
+            android:icon="@drawable/ic_accessibility" />
+            
+    </PreferenceCategory>
+
+    <!-- ===== APPS ===== -->
+    <PreferenceCategory
+        android:title="@string/settings_category_apps"
+        android:key="cat_apps">
+        
+        <SwitchPreferenceCompat
+            android:key="pref_app_library"
+            android:title="@string/pref_app_library_title"
+            android:summary="@string/pref_app_library_summary"
+            android:defaultValue="false"
+            android:icon="@drawable/ic_library" />
+            
+        <Preference
+            android:key="pref_hidden_apps"
+            android:title="@string/pref_hidden_apps_title"
+            android:summary="@string/pref_hidden_apps_summary"
+            android:icon="@drawable/ic_hide" />
+            
+        <ListPreference
+            android:key="pref_sort_order"
+            android:title="@string/pref_sort_order_title"
+            android:summary="@string/pref_sort_order_summary"
+            android:entries="@array/sort_order_entries"
+            android:entryValues="@array/sort_order_values"
+            android:defaultValue="alpha"
+            android:icon="@drawable/ic_sort" />
+            
+        <SwitchPreferenceCompat
+            android:key="pref_auto_add_new"
+            android:title="@string/pref_auto_add_new_title"
+            android:summary="@string/pref_auto_add_new_summary"
+            android:defaultValue="false"
+            android:icon="@drawable/ic_auto_add" />
+            
+        <Preference
+            android:key="pref_module_cards"
+            android:title="@string/pref_module_cards_title"
+            android:summary="@string/pref_module_cards_summary"
+            android:icon="@drawable/ic_cards" />
+            
+    </PreferenceCategory>
+
+    <!-- ===== SYSTEM ===== -->
+    <PreferenceCategory
+        android:title="@string/settings_category_system"
+        android:key="cat_system">
+        
+        <Preference
+            android:key="pref_language"
+            android:title="@string/pref_language_title"
+            android:summary="@string/pref_language_summary"
+            android:icon="@drawable/ic_language" />
+            
+        <Preference
+            android:key="pref_backup"
+            android:title="@string/pref_backup_title"
+            android:summary="@string/pref_backup_summary"
+            android:icon="@drawable/ic_backup" />
+            
+        <Preference
+            android:key="pref_reset_theme"
+            android:title="@string/pref_reset_theme_title"
+            android:summary="@string/pref_reset_theme_summary"
+            android:icon="@drawable/ic_reset" />
+            
+        <Preference
+            android:key="pref_factory_reset"
+            android:title="@string/pref_factory_reset_title"
+            android:summary="@string/pref_factory_reset_summary"
+            android:icon="@drawable/ic_factory_reset" />
+            
+        <Preference
+            android:key="pref_about"
+            android:title="@string/pref_about_title"
+            android:summary="@string/pref_about_summary"
+            android:icon="@drawable/ic_info" />
+            
+        <Preference
+            android:key="pref_change_home"
+            android:title="@string/pref_change_home_title"
+            android:summary="@string/pref_change_home_summary"
+            android:icon="@drawable/ic_home" />
+            
+    </PreferenceCategory>
+
+</PreferenceScreen>

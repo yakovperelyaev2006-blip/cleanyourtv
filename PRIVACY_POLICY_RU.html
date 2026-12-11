@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Политика конфиденциальности — CleanYourTV</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.6; color: #1a1a2e; background: #fafafa; }
+        .container { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        h1 { color: #0d1b2a; border-bottom: 2px solid #00b4d8; padding-bottom: 10px; }
+        h2 { color: #14213d; margin-top: 30px; }
+        h3 { color: #1d3557; }
+        code { background: #f1f3f5; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        .highlight { background: #fff3cd; padding: 15px; border-radius: 8px; border-left: 4px solid #ffc107; margin: 20px 0; }
+        .success { background: #d4edda; padding: 15px; border-radius: 8px; border-left: 4px solid #28a745; margin: 20px 0; }
+        ul { padding-left: 20px; }
+        li { margin: 8px 0; }
+        .footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #dee2e6; color: #6c757d; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Политика конфиденциальности CleanYourTV</h1>
+        <p><strong>Последнее обновление:</strong> 2026-12-12</p>
+        <p><strong>Версия приложения:</strong> 4.0.0+</p>
+        <p><strong>Разработчик:</strong> Gathin (CleanYourTV Project)</p>
+        <p><strong>Контакт:</strong> hello@itsgathin.com | GitHub: <a href="https://github.com/Gathin23/cleanyourtv">Gathin23/cleanyourtv</a></p>
+
+        <div class="success">
+            <strong>Кратко:</strong> CleanYourTV не собирает персональные данные, не показывает рекламу, не использует трекеры и аналитику. Все настройки хранятся только на вашем телевизоре. Погода работает только по вашему явному согласию.
+        </div>
+
+        <h2>1. Какие данные мы обрабатываем</h2>
+        
+        <h3>1.1 Настройки лаунчера (только локально)</h3>
+        <ul>
+            <li>Порядок приложений в доке и сетке</li>
+            <li>Выбранная тема, обои, прозрачность</li>
+            <li>Настройки часов, даты, приветствия</li>
+            <li>Настройки навигации и кнопок пульта</li>
+            <li>Скрытые приложения, библиотека приложений</li>
+        </ul>
+        <p>Эти данные хранятся в <code>SharedPreferences</code> приложения на вашем телевизоре и <strong>никогда не покидают устройство</strong>.</p>
+
+        <h3>1.2 Погода (только при включении)</h3>
+        <p>Если вы включите погоду в настройках и укажете API ключ:</p>
+        <ul>
+            <li><strong>Город/координаты</strong> — для запроса погоды (GPS, сеть или ручной ввод)</li>
+            <li><strong>API ключ</strong> — передается провайдеру погоды (OpenWeatherMap / Яндекс Погода)</li>
+            <li><strong>Кэш погоды</strong> — сохраняется локально на 15-120 минут (настраивается)</li>
+        </ul>
+        <p>Данные передаются <strong>только</strong> выбранному провайдеру погоды по HTTPS. Мы не видим и не сохраняем ваши API ключи и координаты на своих серверах.</p>
+
+        <h3>1.3 Технические логи (только на устройстве)</h3>
+        <ul>
+            <li>Ошибки приложения (в системном logcat, доступно только вам через ADB)</li>
+            <li>События запуска/остановки лаунчера</li>
+        </ul>
+
+        <h2>2. Каких данных мы НЕ собираем</h2>
+        <div class="highlight">
+            <ul>
+                <li>❌ Персональные идентификаторы (имя, email, телефон)</li>
+                <li>❌ Рекламный ID (AAID/GAID)</li>
+                <li>❌ Данные о просмотрах, кликах, использовании приложений</li>
+                <li>❌ Аналитика (Firebase, Google Analytics, Яндекс.Метрика и др.)</li>
+                <li>❌ Краш-репорты на внешние серверы (Sentry, Crashlytics и др.)</li>
+                <li>❌ Список установленных приложений (кроме тех, что вы сами добавляете в док)</li>
+                <li>❌ История навигации, голосовые команды</li>
+                <li>❌ Файлы с USB, фото, видео, документы</li>
+            </ul>
+        </div>
+
+        <h2>3. Передача данных третьим лицам</h2>
+        <table style="width:100%; border-collapse:collapse; margin:20px 0;">
+            <tr style="background:#0d1b2a; color:white;"><th style="padding:10px; border:1px solid #dee2e6;">Получатель</th><th style="padding:10px; border:1px solid #dee2e6;">Цель</th><th style="padding:10px; border:1px solid #dee2e6;">Когда передается</th></tr>
+            <tr><td style="padding:10px; border:1px solid #dee2e6;">OpenWeatherMap API</td><td style="padding:10px; border:1px solid #dee2e6;">Данные о погоде</td><td style="padding:10px; border:1px solid #dee2e6;">Только если вы включили погоду и указали их API ключ</td></tr>
+            <tr><td style="padding:10px; border:1px solid #dee2e6;">Яндекс Погода API</td><td style="padding:10px; border:1px solid #dee2e6;">Данные о погоде</td><td style="padding:10px; border:1px solid #dee2e6;">Только если вы включили погоду и указали их API ключ</td></tr>
+            <tr><td style="padding:10px; border:1px solid #dee2e6;">Google Play Services</td><td style="padding:10px; border:1px solid #dee2e6;">Установка/обновление приложения</td><td style="padding:10px; border:1px solid #dee2e6;">Только при установке через Rustore/Google Play (стандартный процесс)</td></tr>
+        </table>
+        <p><strong>Никаких рекламных сетей, дата-брокеров, аналитических платформ.</strong></p>
+
+        <h2>4. Права доступа (Permissions)</h2>
+        <table style="width:100%; border-collapse:collapse; margin:20px 0;">
+            <tr style="background:#0d1b2a; color:white;"><th style="padding:10px; border:1px solid #dee2e6;">Permission</th><th style="padding:10px; border:1px solid #dee2e6;">Зачем нужно</th><th style="padding:10px; border:1px solid #dee2e6;">Обязательно</th></tr>
+            <tr><td style="padding:10px; border:1px solid #dee2e6;"><code>INTERNET</code></td><td style="padding:10px; border:1px solid #dee2e6;">Запросы к API погоды, проверка обновлений</td><td style="padding:10px; border:1px solid #dee2e6;">Только для погоды</td></tr>
+            <tr><td style="padding:10px; border:1px solid #dee2e6;"><code>ACCESS_NETWORK_STATE</code></td><td style="padding:10px; border:1px solid #dee2e6;">Проверка связи перед запросом погоды</td><td style="padding:10px; border:1px solid #dee2e6;">Только для погоды</td></tr>
+            <tr><td style="padding:10px; border:1px solid #dee2e6;"><code>ACCESS_FINE_LOCATION</code></td><td style="padding:10px; border:1px solid #dee2e6;">Автоопределение города для погоды</td><td style="padding:10px; border:1px solid #dee2e6;">❌ Опционально</td></tr>
+            <tr><td style="padding:10px; border:1px solid #dee2e6;"><code>ACCESS_WIFI_STATE</code></td><td style="padding:10px; border:1px solid #dee2e6;">Отображение имени Wi-Fi сети в панели</td><td style="padding:10px; border:1px solid #dee2e6;">✅ Базовая функция</td></tr>
+            <tr><td style="padding:10px; border:1px solid #dee2e6;"><code>BIND_ACCESSIBILITY_SERVICE</code></td><td style="padding:10px; border:1px solid #dee2e6;">Кнопки пульта (Home, Input, Apps, цифры)</td><td style="padding:10px; border:1px solid #dee2e6;">❌ Опционально</td></tr>
+            <tr><td style="padding:10px; border:1px solid #dee2e6;"><code>WRITE_SECURE_SETTINGS</code></td><td style="padding:10px; border:1px solid #dee2e6;">Восстановление сервисов после force-stop</td><td style="padding:10px; border:1px solid #dee2e6;">❌ Опционально</td></tr>
+            <tr><td style="padding:10px; border:1px solid #dee2e6;"><code>RECEIVE_BOOT_COMPLETED</code></td><td style="padding:10px; border:1px solid #dee2e6;">Hisense Launch Management (опционально)</td><td style="padding:10px; border:1px solid #dee2e6;">❌ Только для Hisense</td></tr>
+        </table>
+        <p>Все опциональные разрешения запрашиваются только при включении соответствующих функций в настройках.</p>
+
+        <h2>5. Хранение и удаление данных</h2>
+        <ul>
+            <li><strong>Где хранятся:</strong> Только во внутреннем хранилище вашего телевизора (<code>/data/data/com.gathin.tvhome/</code>)</li>
+            <li><strong>Срок хранения:</strong> Пока вы не удалите данные приложения или не удалите само приложение</li>
+            <li><strong>Полное удаление:</strong> Настройки TV → Приложения → CleanYourTV → «Очистить данные» / «Удалить»</li>
+            <li><strong>Экспорт настроек:</strong> Настройки лаунчера → Система → «Резервная копия» (JSON файл)</li>
+        </ul>
+
+        <h2>6. Соответствие законодательству РФ (152-ФЗ)</h2>
+        <ul>
+            <li>Персональные данные не собираются → 152-ФЗ не применяется к основной функциональности</li>
+            <li>При использовании <strong>Яндекс Погоды</strong> данные обрабатываются на серверах Яндекса в РФ (соответствует 152-ФЗ)</li>
+            <li>При использовании <strong>OpenWeatherMap</strong> данные могут обрабатываться за пределами РФ (ЕС/США) — вы даете согласие, вводя их API ключ</li>
+            <li>Нет автоматической передачи данных при установке/запуске</li>
+        </ul>
+
+        <h2>7. Открытый исходный код</h2>
+        <p>CleanYourTV — проект с открытым кодом под лицензией <strong>MIT</strong>.</p>
+        <ul>
+            <li>Репозиторий: <a href="https://github.com/Gathin23/cleanyourtv">github.com/Gathin23/cleanyourtv</a></li>
+            <li>Вы можете проверить весь код, собрать самостоятельно, модифицировать</li>
+            <li>Никаких скрытых бинарников, обфускации (кроме стандартного R8 для релиза), закладок</li>
+        </ul>
+
+        <h2>8. Обновления политики</h2>
+        <p>Изменения публикуются в этом файле с новой датой. При существенных изменениях (новые виды данных) будет показано уведомление в приложении.</p>
+
+        <h2>9. Ваши права</h2>
+        <ul>
+            <li>Доступ к данным: все настройки видны в меню лаунчера</li>
+            <li>Исправление: измените настройки в меню</li>
+            <li>Удаление: очистите данные приложения в системных настройках TV</li>
+            <li>Отзыв согласия на погоду: отключите в настройках лаунчера</li>
+            <li>Жалоба: <a href="mailto:hello@itsgathin.com">hello@itsgathin.com</a> или Роскомнадзор</li>
+        </ul>
+
+        <div class="footer">
+            <p>CleanYourTV — независимый open-source проект. Не аффилирован с производителями ТВ, Google, Яндексом или OpenWeatherMap.</p>
+            <p>Марки и модели ТВ используются только для указания совместимости и остаются товарными знаками их владельцев.</p>
+            <p>© 2026 CleanYourTV Project. Лицензия MIT.</p>
+        </div>
+    </div>
+</body>
+</html>

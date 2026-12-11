@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <Preference
+        android:key="pref_theme"
+        android:title="@string/pref_theme_title"
+        android:summary="@string/pref_theme_summary"
+        android:icon="@drawable/ic_theme" />
+
+    <Preference
+        android:key="pref_wallpaper"
+        android:title="@string/pref_wallpaper_title"
+        android:summary="@string/pref_wallpaper_summary"
+        android:icon="@drawable/ic_wallpaper" />
+
+    <Preference
+        android:key="pref_dock_style"
+        android:title="@string/pref_dock_style_title"
+        android:summary="@string/pref_dock_style_summary"
+        android:icon="@drawable/ic_dock" />
+
+    <ListPreference
+        android:key="pref_font_scale"
+        android:title="@string/pref_font_scale_title"
+        android:summary="@string/pref_font_scale_summary"
+        android:entries="@array/font_scale_entries"
+        android:entryValues="@array/font_scale_values"
+        android:defaultValue="1.0"
+        android:icon="@drawable/ic_font" />
+
+    <Preference
+        android:key="pref_follow_theme"
+        android:title="@string/follow_theme"
+        android:summary="@string/follow_theme_hint"
+        android:icon="@drawable/ic_refresh" />
+
+</PreferenceScreen>

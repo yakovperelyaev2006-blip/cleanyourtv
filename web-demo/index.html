@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanYourTV Launcher Demo</title>
+    <style>
+        :root {
+            --bg: #0f1419;
+            --card: #1e2d3d;
+            --accent: #00b4d8;
+            --text: #fafafa;
+            --muted: #6c757d;
+            --focus-glow: rgba(0, 180, 216, 0.4);
+            --dock-height: 80px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow: hidden;
+            touch-action: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        #app {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        
+        /* Background dim */
+        .bg-dim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #0a0d11 0%, #0f1419 100%);
+        }
+        
+        /* Top bar */
+        .top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 36px;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+        }
+        
+        .top-bar .left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .top-bar .right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s, color 0.15s;
+            pointer-events: auto;
+        }
+        
+        .btn:hover {
+            background: rgba(255,255,255,0.08);
+            color: var(--text);
+        }
+        
+        .btn:active {
+            background: rgba(255,255,255,0.12);
+        }
+        
+        .btn.active {
+            background: var(--accent);
+            color: #000;
+        }
+        
+        .logo {
+            width: 28px;
+            height: 28px;
+        }
+        
+        /* Glass highlight */
+        .glass {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: var(--focus-glow);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 120ms cubic-bezier(0.4, 0, 0.2, 1),
+                       transform 120ms cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+        }
+        
+        .glass.visible {
+            opacity: 1;
+        }
+        
+        /* Dock */
+        .dock {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: var(--dock-height);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        .dock .dock-row {
+            display: flex;
+            gap: 8px;
+            padding: 0 24px;
+            width: max-content;
+        }
+        
+        .dock .dock-row .app {
+            width: 56px;
+            height: 56px;
+            background: rgba(30, 45, 61, 0.8);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: auto;
+            position: relative;
+            margin-bottom: 4px;
+        }
+        
+        .dock .dock-row .app .icon {
+            width: 28px;
+            height: 28px;
+        }
+        
+        .dock .dock-row .app.focused {
+            transform: scale(1.15);
+            box-shadow: 0 0 20px var(--accent);
+        }
+        
+        /* Grid */
+        .grid {
+            position: absolute;
+            top: var(--dock-height);
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 24px 24px 40px;
+            overflow: hidden;
+            display: grid;
+            gap: 8px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .grid .app {
+            width: 132px;
+            height: 132px;
+            background: rgba(30, 45, 61, 0.6);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px;
+            pointer-events: auto;
+            position: relative;
+            transition: transform 150ms ease, box-shadow 150ms ease;
+        }
+        
+        .grid .app.focused {
+            transform: scale(1.12);
+            box-shadow: 0 0 30px rgba(0, 180, 216, 0.3);
+        }
+        
+        .grid .app .name {
+            font-size: 11px;
+            font-weight: 500;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+            color: var(--text);
+        }
+        
+        .grid .app .icon {
+            width: 48px;
+            height: 48px;
+        }
+        
+        /* Focus ring */
+        .focus-ring {
+            position: absolute;
+            inset: -8px;
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 80ms ease;
+            z-index: 20;
+        }
+        
+        .focus-ring.visible {
+            opacity: 1;
+        }
+        
+        /* App card when focused */
+        .app.focused .name {
+            color: var(--accent);
+        }
+        
+        /* Settings overlay */
+        .settings-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+        
+        .settings-overlay.active {
+            display: flex;
+        }
+        
+        .settings-panel {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 32px;
+            width: 90%;
+            max-width: 400px;
+            color: var(--text);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        
+        .settings-panel h2 {
+            font-size: 20px;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        
+        .settings-panel .close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 28px;
+            height: 28px;
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            font-size: 20px;
+            cursor: pointer;
+        }
+        
+        .settings-panel .close:hover {
+            color: var(--text);
+        }
+        
+        .settings-panel .section {
+            margin-bottom: 24px;
+        }
+        
+        .settings-panel .section-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+        
+        .settings-panel label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+        
+        .settings-panel select,
+        .settings-panel input {
+            width: 100%;
+            padding: 8px 12px;
+            background: var(--bg);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 13px;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='%236c757d' d='M7.25 5.74a.75.75 0 0 1 .67-.22L11.5 7.25l4.75-4.5a.75.75 0 1 1 1.06 1.41L12.5 8.75l4.25 4.5a.75.75 0 0 1-.1 1.23L11.5 11.25l-4.75 4.5a.75.75 0 0 1-.66.22H7.25z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 8px top 50%;
+        }
+        
+        .settings-panel .row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .settings-panel .row .col {
+            flex: 1;
+        }
+        
+        .settings-panel .btn {
+            width: 100%;
+            padding: 10px;
+            background: var(--accent);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+        
+        .settings-panel .btn-secondary {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text);
+        }
+        
+        /* App items in settings */
+        .app-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .app-item:last-child {
+            border-bottom: none;
+        }
+        
+        .app-item .app-name {
+            flex: 1;
+            font-size: 13px;
+        }
+        
+        .app-item .app-icon {
+            width: 24px;
+            height: 24px;
+        }
+        
+        /* No apps state */
+        .no-apps {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--muted);
+        }
+        
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Background -->
+        <div class="bg-dim"></div>
+        
+        <!-- Top bar -->
+        <div class="top-bar">
+            <div class="left">
+                <button class="btn" id="btn-back" aria-label="Back">←</button>
+                <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iNjAiIHJ4PSI1NSIgZmlsbD0iI2ZmZiIgc3Ryb2S0PSJusqVuIiBzdHJva2U9IiNmZmYiPjxnIHdpZHRoPSIyMCIgaGVpZ2h0PSI2MCIgdGV4dC09IlJhdGUgc3VwcG9ydGVkIEFpcmZsb3ciPjwvc3ZnPg==" alt="CleanYourTV">
+                <span style="font-size: 12px; color: var(--muted);">CleanYourTV</span>
+            </div>
+            <div class="right">
+                <button class="btn" id="btn-settings">Settings</button>
+            </div>
+        </div>
+        
+        <!-- Grid of apps -->
+        <div class="grid" id="app-grid">
+            <!-- Apps will be injected by JS -->
+        </div>
+        
+        <!-- Dock -->
+        <div class="dock" id="dock">
+            <div class="dock-row" id="dock-row">
+                <!-- Dock apps injected by JS -->
+            </dock-row>
+        </div>
+        
+        <!-- Glass focus highlight -->
+        <div class="glass" id="glass"></div>
+        
+        <!-- Focus ring -->
+        <div class="focus-ring" id="focus-ring"></div>
+    </div>
+    
+    <!-- Settings overlay -->
+    <div class="settings-overlay" id="settings-overlay">
+        <div class="settings-panel">
+            <button class="close" aria-label="Close" id="settings-close">×</button>
+            
+            <h2>Launcher Settings</h2>
+            
+            <div class="section">
+                <div class="section-title">Appearance</div>
+                <select id="theme-select">
+                    <option value="default">Default</option>
+                    <option value="aurora">Aurora</option>
+                    <option value="monochrome">Monochrome</option>
+                    <option value="midnight">Midnight</option>
+                </select>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Dock</div>
+                <select id="dock-slots">
+                    <option value="4">4 slots</option>
+                    <option value="5">5 slots</option>
+                    <option value="6">6 slots</option>
+                    <option value="7">7 slots</option>
+                </select>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Focus Effect</div>
+                <label>
+                    <input type="checkbox" id="overshoot-checkbox" checked>
+                    Overshoot focus effect
+                </label>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Weather</div>
+                <select id="weather-provider">
+                    <option value="none">Off</option>
+                    <option value="openweathermap">OpenWeatherMap</option>
+                    <option value="yandex">Yandex Weather</option>
+                </select>
+            </div>
+            
+            <div style="margin-top: 24px; display: flex; justify-content: flex-end;">
+                <button class="btn btn-secondary" id="settings-cancel">Cancel</button>
+                <button class="btn" id="settings-save">Save</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ===== LAUNCHER SIMULATION DATA =====
+        const ALL_APPS = [
+            { id: 'netflix', name: 'Netflix', icon: 'N' },
+            { id: 'youtube', name: 'YouTube', icon: 'Y' },
+            { id: 'prime', name: 'Prime Video', icon: 'P' },
+            { id: 'disney', name: 'Disney+', icon: 'D' },
+            { id: 'spotify', name: 'Spotify', icon: 'S' },
+            { id: 'hbo', name: 'HBO Max', icon: 'H' },
+            { id: 'twitch', name: 'Twitch', icon: 'T' },
+            { id: 'settings', name: 'Settings', icon: '⚙️' },
+            { id: 'app-library', name: 'App Library', icon: '📚' },
+            { id: 'weather', name: 'Weather', icon: '🌤️' }
+        ];
+        
+        const DOCK_APPS = ['netflix', 'youtube', 'prime', 'disney'];
+        
+        // ===== STATE =====
+        let focusedIndex = 0;
+        let isGridFocus = true;
+        let reducedMotion = false;
+        
+        // ===== ELEMENTS =====
+        const appGrid = document.getElementById('app-grid');
+        const dockRow = document.getElementById('dock-row');
+        const glass = document.getElementById('glass');
+        const focusRing = document.getElementById('focus-ring');
+        const settingsOverlay = document.getElementById('settings-overlay');
+        const settingsBtn = document.getElementById('btn-settings');
+        const settingsClose = document.getElementById('settings-close');
+        const settingsCancel = document.getElementById('settings-cancel');
+        const settingsSave = document.getElementById('settings-save');
+        
+        // ===== RENDER =====
+        function renderApps() {
+            // Clear
+            appGrid.innerHTML = '';
+            dockRow.innerHTML = '';
+            
+            // Calculate grid columns based on viewport
+            const cols = Math.max(1, Math.floor((window.innerWidth - 48) / 140));
+            appGrid.style.gridTemplateColumns = `repeat(auto-fill, minmax(132px, 1fr))`;
+            
+            // Sort apps: dock apps first, then alphabetical, then library
+            const dockSet = new Set(DOCK_APPS);
+            const sortedApps = ALL_APPS.sort((a, b) => {
+                const aInDock = dockSet.has(a.id);
+                const bInDock = dockSet.has(b.id);
+                if (aInDock && !bInDock) return -1;
+                if (!aInDock && bInDock) return 1;
+                return a.name.localeCompare(b.name);
+            });
+            
+            // Render grid apps
+            sortedApps.forEach((app, index) => {
+                const isDock = dockSet.has(app.id);
+                const appEl = document.createElement('div');
+                appEl.className = `app ${isDock ? 'dock' : 'grid'}${index === focusedIndex ? ' focused' : ''}`;
+                appEl.setAttribute('role', 'button');
+                appEl.setAttribute('tabindex', '0');
+                appEl.setAttribute('aria-label', app.name);
+                appEl.innerHTML = `
+                    <div class="icon">${app.icon}</div>
+                    <div class="name">${app.name}</div>
+                `;
+                
+                // Click / select
+                appEl.addEventListener('click', () => launchApp(app.id));
+                appEl.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        launchApp(app.id);
+                    }
+                });
+                
+                if (isDock) {
+                    dockRow.appendChild(appEl);
+                } else {
+                    appGrid.appendChild(appEl);
+                }
+            });
+            
+            // Update focus ring position
+            updateFocusRing();
+        }
+        
+        function launchApp(appId) {
+            const app = ALL_APPS.find(a => a.id === appId);
+            if (!app) return;
+            
+            // Simple feedback
+            alert(`Launching ${app.name}...`);
+            
+            // In a real app, this would navigate or open an intent
+            // For demo, just show alert
+        }
+        
+        // ===== FOCUS NAVIGATION =====
+        function moveFocus(direction) {
+            const elements = isGridFocus 
+                ? document.querySelectorAll('.grid .app')
+                : document.querySelectorAll('.dock .app');
+            
+            if (elements.length === 0) return;
+            
+            // Remove old focus
+            elements.forEach(el => el.classList.remove('focused'));
+            
+            let newIndex = focusedIndex + direction;
+            
+            // Wrap around
+            if (newIndex >= elements.length) newIndex = 0;
+            if (newIndex < 0) newIndex = elements.length - 1;
+            
+            // Set new focus
+            elements[newIndex].classList.add('focused');
+            focusedIndex = newIndex;
+            
+            // Update glass position
+            updateFocusRing();
+            
+            // Focus the element programmatically for keyboard accessibility
+            elements[newIndex].focus();
+        }
+        
+        function updateFocusRing() {
+            const focusedElements = document.querySelectorAll('.grid .app.focused, .dock .app.focused');
+            if (focusedElements.length > 0) {
+                const rect = focusedElements[0].getBoundingClientRect();
+                glass.style.left = `${rect.left + rect.width / 2}px`;
+                glass.style.top = `${rect.top + rect.height / 2}px`;
+                focusRing.style.left = `${rect.left - 8}px`;
+                focusRing.style.top = `${rect.top - 8}px`;
+                glass.classList.add('visible');
+                focusRing.classList.add('visible');
+            } else {
+                glass.classList.remove('visible');
+                focusRing.classList.remove('visible');
+            }
+        }
+        
+        // ===== NAVIGATION MODE SWITCH =====
+        function toggleFocusMode() {
+            isGridFocus = !isGridFocus;
+            const gridApps = document.querySelectorAll('.grid .app');
+            const dockApps = document.querySelectorAll('.dock .app');
+            
+            gridApps.forEach(el => el.style.display = isGridFocus ? 'block' : 'none');
+            dockApps.forEach(el => el.style.display = isGridFocus ? 'none' : 'flex');
+            
+            if (!isGridFocus) {
+                // Focus first dock app
+                if (dockApps.length > 0) {
+                    dockApps[0].classList.add('focused');
+                    focusedIndex = 0;
+                    updateFocusRing();
+                }
+            } else {
+                // Focus middle grid app
+                if (gridApps.length > 0) {
+                    gridApps[Math.floor(gridApps.length / 2)].classList.add('focused');
+                    focusedIndex = Math.floor(gridApps.length / 2);
+                    updateFocusRing();
+                }
+            }
+        }
+        
+        // ===== SETTINGS =====
+        function openSettings() {
+            settingsOverlay.classList.add('active');
+            // Focus first interactive element
+            setTimeout(() => {
+                document.querySelector('#theme-select')?.focus();
+            }, 100);
+        }
+        
+        function closeSettings() {
+            settingsOverlay.classList.remove('active');
+        }
+        
+        function saveSettings() {
+            const theme = document.getElementById('theme-select').value;
+            const dockSlots = document.getElementById('dock-slots').value;
+            const overshoot = document.getElementById('overshoot-checkbox').checked;
+            const weather = document.getElementById('weather-provider').value;
+            
+            alert(`Settings saved!\nTheme: ${theme}\nDock slots: ${dockSlots}\nOvershoot: ${overshoot}\nWeather: ${weather}`);
+            closeSettings();
+        }
+        
+        // ===== KEYBOARD CONTROLS =====
+        function handleKeyDown(e) {
+            // Escape closes settings
+            if (e.key === 'Escape') {
+                if (settingsOverlay.classList.contains('active')) {
+                    closeSettings();
+                }
+                return;
+            }
+            
+            // Enter on focused app
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                if (settingsOverlay.classList.contains('active')) {
+                    // If in settings, focused element will submit
+                } else {
+                    const focused = document.querySelector('.grid .app.focused, .dock .app.focused');
+                    if (focused) {
+                        launchApp(focused.getAttribute('aria-label') || 'netflix');
+                    }
+                }
+                return;
+            }
+            
+            // Arrow keys
+            if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                e.preventDefault();
+                
+                if (settingsOverlay.classList.contains('active')) {
+                    // In settings, move between form elements
+                    const focusable = settingsOverlay.querySelectorAll('select, input, button');
+                    const idx = Array.from(focusable).indexOf(document.activeElement);
+                    
+                    let newIdx;
+                    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                        newIdx = idx - 1;
+                    } else {
+                        newIdx = idx + 1;
+                    }
+                    
+                    if (newIdx >= 0 && newIdx < focusable.length) {
+                        focusable[newIdx].focus();
+                    } else if (newIdx < 0) {
+                        focusable[focusable.length - 1].focus();
+                    } else if (newIdx >= focusable.length) {
+                        focusable[0].focus();
+                    }
+                    return;
+                }
+                
+                // In launcher, navigate
+                if (e.key === 'ArrowUp') moveFocus(-cols);
+                else if (e.key === 'ArrowDown') moveFocus(cols);
+                else if (e.key === 'ArrowLeft') moveFocus(-1);
+                else if (e.key === 'ArrowRight') moveFocus(1);
+                
+                // cols need to be set - calculate
+                return;
+            }
+            
+            // Tab
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                if (settingsOverlay.classList.contains('active')) {
+                    const focusable = settingsOverlay.querySelectorAll('select, input, button');
+                    let idx = Array.from(focusable).indexOf(document.activeElement);
+                    let newIdx = idx + 1;
+                    if (newIdx >= focusable.length) newIdx = 0;
+                    if (newIdx >= 0) focusable[newIdx].focus();
+                }
+                return;
+            }
+            
+            // Home key - toggle focus mode (grid vs dock)
+            if (e.key === 'h' || e.key === 'H') {
+                e.preventDefault();
+                toggleFocusMode();
+                return;
+            }
+        }
+        
+        // Set up global keyboard listener
+        document.addEventListener('keydown', handleKeyDown);
+        
+        // ===== INITIALIZE =====
+        // Calculate cols after first render
+        let cols = 4;
+        window.addEventListener('resize', () => {
+            // Re-render with new cols
+            renderApps();
+        });
+        
+        // Initial render
+        renderApps();
+        
+        // Set up event listeners
+        settingsBtn.addEventListener('click', openSettings);
+        settingsClose.addEventListener('click', closeSettings);
+        settingsCancel.addEventListener('click', closeSettings);
+        settingsSave.addEventListener('click', saveSettings);
+        
+        // Keyboard navigation in grid
+        document.querySelectorAll('.grid .app, .dock .app').forEach(el => {
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    // Find row above
+                    const rect = el.getBoundingClientRect();
+                    const aboveApps = document.querySelectorAll('.grid .app, .dock .app');
+                    let found = false;
+                    aboveApps.forEach(other => {
+                        if (other !== el && other.getBoundingClientRect().top < rect.top) {
+                            const dist = Math.abs(other.getBoundingClientRect().top - rect.top);
+                            if (dist < 50) {
+                                other.classList.add('focused');
+                                el.classList.remove('focused');
+                                found = true;
+                            }
+                        }
+                    });
+                    if (!found) moveFocus(-1);
+                }
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    const belowApps = document.querySelectorAll('.grid .app, .dock .app');
+                    let found = false;
+                    belowApps.forEach(other => {
+                        if (other !== el && other.getBoundingClientRect().top > el.getBoundingClientRect().top + el.clientHeight) {
+                            const dist = Math.abs(other.getBoundingClientRect().top - (el.getBoundingClientRect().top + el.clientHeight));
+                            if (dist < 50) {
+                                other.classList.add('focused');
+                                el.classList.remove('focused');
+                                found = true;
+                            }
+                        }
+                    });
+                    if (!found) moveFocus(1);
+                }
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    moveFocus(-1);
+                }
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    moveFocus(1);
+                }
+            });
+        });
+        
+        // Initialize on load
+        renderApps();
+    </script>
+</body>
+</html>

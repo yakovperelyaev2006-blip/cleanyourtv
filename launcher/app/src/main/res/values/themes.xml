@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base theme for the launcher -->
+    <style name="Theme.TvHome" parent="Theme.Leanback">
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/accent</item>
+    </style>
+
+    <!-- Onboarding theme - fullscreen, no action bar -->
+    <style name="Theme.TvHome.Onboarding" parent="Theme.TvHome">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowBackground">@color/background</item>
+    </style>
+
+    <!-- Settings theme - Leanback browse fragment style -->
+    <style name="Theme.TvHome.Settings" parent="Theme.Leanback">
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="browseBackground">@color/background</item>
+        <item name="browseTitleColor">#FFFFFFFF</item>
+    </style>
+
+    <!-- Colors -->
+    <color name="background">#FF101419</color>
+    <color name="primary">#FF00B4D8</color>
+    <color name="primary_dark">#FF0096C7</color>
+    <color name="accent">#FF00B4D8</color>
+    <color name="card_background">#FF1E2D3D</color>
+    <color name="card_focused">#FF00B4D8</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#FFACB8C1</color>
+    <color name="text_disabled">#FF6C757D</color>
+    <color name="divider">#FF2D3A4A</color>
+    <color name="focus_highlight">#FF00B4D8</color>
+    <color name="glass_white">#33FFFFFF</color>
+    <color name="glass_dark">#99000000</color>
+
+    <!-- Preference theme override -->
+    <style name="PreferenceTheme" parent="Theme.Leanback">
+        <item name="android:background">@color/background</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+    </style>
+
+</resources>

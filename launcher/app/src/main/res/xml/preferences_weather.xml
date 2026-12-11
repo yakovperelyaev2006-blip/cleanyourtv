@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ListPreference
+        android:key="pref_weather_provider"
+        android:title="@string/pref_weather_provider_title"
+        android:summary="@string/pref_weather_provider_summary"
+        android:entries="@array/weather_provider_entries"
+        android:entryValues="@array/weather_provider_values"
+        android:defaultValue="none"
+        android:icon="@drawable/ic_weather" />
+
+    <Preference
+        android:key="pref_weather_api_key"
+        android:title="@string/pref_weather_api_key_title"
+        android:summary="@string/pref_weather_api_key_summary"
+        android:icon="@drawable/ic_api_key"
+        android:dependency="pref_weather_provider" />
+
+    <Preference
+        android:key="pref_weather_location"
+        android:title="@string/pref_weather_location_title"
+        android:summary="@string/pref_weather_location_summary"
+        android:icon="@drawable/ic_location"
+        android:dependency="pref_weather_provider" />
+
+    <ListPreference
+        android:key="pref_weather_units"
+        android:title="@string/pref_weather_units_title"
+        android:summary="@string/pref_weather_units_summary"
+        android:entries="@array/weather_units_entries"
+        android:entryValues="@array/weather_units_values"
+        android:defaultValue="metric"
+        android:icon="@drawable/ic_units"
+        android:dependency="pref_weather_provider" />
+
+    <ListPreference
+        android:key="pref_weather_interval"
+        android:title="@string/pref_weather_interval_title"
+        android:summary="@string/pref_weather_interval_summary"
+        android:entries="@array/weather_interval_entries"
+        android:entryValues="@array/weather_interval_values"
+        android:defaultValue="30"
+        android:icon="@drawable/ic_refresh"
+        android:dependency="pref_weather_provider" />
+
+    <MultiSelectListPreference
+        android:key="pref_weather_show"
+        android:title="@string/pref_weather_show_title"
+        android:summary="@string/pref_weather_show_summary"
+        android:entries="@array/weather_show_entries"
+        android:entryValues="@array/weather_show_values"
+        android:defaultValue="@array/weather_show_default"
+        android:icon="@drawable/ic_visibility"
+        android:dependency="pref_weather_provider" />
+
+</PreferenceScreen>

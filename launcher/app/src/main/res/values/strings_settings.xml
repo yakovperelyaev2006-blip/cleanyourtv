@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- New strings for the full Settings UI (CleanYourTV v4.0+) -->
+<resources>
+
+    <!-- ===== CATEGORY TITLES ===== -->
+    <string name="settings_category_appearance">Внешний вид</string>
+    <string name="settings_category_dock">Док-станция</string>
+    <string name="settings_category_time_date">Время и дата</string>
+    <string name="settings_category_weather">Погода</string>
+    <string name="settings_category_navigation">Навигация и пульт</string>
+    <string name="settings_category_apps">Приложения</string>
+    <string name="settings_category_system">Система</string>
+
+    <!-- ===== APPEARANCE ===== -->
+    <string name="pref_theme_title">Тема</string>
+    <string name="pref_theme_summary">Выберите готовую тему или настройте свою: цвета, обои, стиль дока</string>
+    
+    <string name="pref_wallpaper_title">Обои</string>
+    <string name="pref_wallpaper_summary">Галерея, свои фото, затемнение, ротация по времени суток</string>
+    
+    <string name="pref_dock_style_title">Стиль дока</string>
+    <string name="pref_dock_style_summary">Стекло / Цвет / Прозрачный, отступы, скругление</string>
+    
+    <string name="pref_font_scale_title">Масштаб шрифта</string>
+    <string name="pref_font_scale_summary">Размер текста во всем интерфейсе (85% – 125%)</string>
+    <string-array name="font_scale_entries">
+        <item>85% (компактно)</item>
+        <item>90%</item>
+        <item>95%</item>
+        <item>100% (стандарт)</item>
+        <item>105%</item>
+        <item>110%</item>
+        <item>115%</item>
+        <item>120%</item>
+        <item>125% (крупно)</item>
+    </string-array>
+    <string-array name="font_scale_values">
+        <item>0.85</item>
+        <item>0.90</item>
+        <item>0.95</item>
+        <item>1.00</item>
+        <item>1.05</item>
+        <item>1.10</item>
+        <item>1.15</item>
+        <item>1.20</item>
+        <item>1.25</item>
+    </string-array>
+
+    <!-- ===== DOCK ===== -->
+    <string name="pref_dock_apps_title">Приложения в доке</string>
+    <string name="pref_dock_apps_summary">Визуальный редактор: добавить, удалить, перетащить (4–7 слотов)</string>
+    
+    <string name="pref_dock_slots_title">Кол-во слотов в доке</string>
+    <string name="pref_dock_slots_summary">Сколько приложений помещается в нижнюю панель</string>
+    <string-array name="dock_slots_entries">
+        <item>4 слота</item>
+        <item>5 слотов</item>
+        <item>6 слотов</item>
+        <item>7 слотов</item>
+    </string-array>
+    <string-array name="dock_slots_values">
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+    </string-array>
+    
+    <string name="pref_dock_autofill_title">Автозаполнение дока</string>
+    <string name="pref_dock_autofill_summary">Свободные слоты заполняются последними использованными приложениями</string>
+
+    <!-- ===== TIME & DATE ===== -->
+    <string name="pref_clock_format_title">Формат часов</string>
+    <string name="pref_clock_format_summary">12-часовой, 24-часовой или как в системе</string>
+    <string-array name="clock_format_entries">
+        <item>Как в системе</item>
+        <item>12-часовой (AM/PM)</item>
+        <item>24-часовой</item>
+    </string-array>
+    <string-array name="clock_format_values">
+        <item>system</item>
+        <item>12</item>
+        <item>24</item>
+    </string-array>
+    
+    <string name="pref_show_seconds_title">Показывать секунды</string>
+    <string name="pref_show_seconds_summary">Часы с секундами на главном экране и в скринсейвере</string>
+    
+    <string name="pref_date_format_title">Формат даты</string>
+    <string name="pref_date_format_summary">Порядок дня, месяца, года и день недели</string>
+    <string-array name="date_format_entries">
+        <item>Понедельник, 15 января (полный)</item>
+        <item>15.01.2025 (короткий)</item>
+        <item>01/15/2025 (US)</item>
+        <item>2025-01-15 (ISO)</item>
+        <item>Пн, 15 янв (компакт)</item>
+    </string-array>
+    <string-array name="date_format_values">
+        <item>EEEE d MMMM</item>
+        <item>dd.MM.yyyy</item>
+        <item>MM/dd/yyyy</item>
+        <item>yyyy-MM-dd</item>
+        <item>E, d MMM</item>
+    </string-array>
+    
+    <string name="pref_timezone_title">Часовой пояс</string>
+    <string name="pref_timezone_summary">Авто (по геолокации/сети) или ручной выбор города</string>
+
+    <!-- ===== WEATHER ===== -->
+    <string name="pref_weather_provider_title">Источник погоды</string>
+    <string name="pref_weather_provider_summary">Выберите сервис или отключите погоду</string>
+    <string-array name="weather_provider_entries">
+        <item>Отключено</item>
+        <item>OpenWeatherMap (бесплатно до 1000/день)</item>
+        <item>Яндекс Погода (бесплатно до 1000/день)</item>
+        <item>WeatherAPI.com (бесплатно до 1 млн/мес)</item>
+    </string-array>
+    <string-array name="weather_provider_values">
+        <item>none</item>
+        <item>openweathermap</item>
+        <item>yandex</item>
+        <item>weatherapi</item>
+    </string-array>
+    
+    <string name="pref_weather_api_key_title">API ключ</string>
+    <string name="pref_weather_api_key_summary">Получите бесплатный ключ на сайте провайдера. Можно отсканировать QR-код с телефона.</string>
+    
+    <string name="pref_weather_location_title">Город / Местоположение</string>
+    <string name="pref_weather_location_summary">Авто (GPS/сеть), поиск города или ручной ввод координат</string>
+    
+    <string name="pref_weather_units_title">Единицы измерения</string>
+    <string name="pref_weather_units_summary">Метрическая (°C, м/с, мм) или Имперская (°F, mph, in)</string>
+    <string-array name="weather_units_entries">
+        <item>Метрическая (°C, м/с, мм, кПа)</item>
+        <item>Имперская (°F, mph, in, psi)</item>
+    </string-array>
+    <string-array name="weather_units_values">
+        <item>metric</item>
+        <item>imperial</item>
+    </string-array>
+    
+    <string name="pref_weather_interval_title">Интервал обновления</string>
+    <string name="pref_weather_interval_summary">Как часто запрашивать погоду (экономия трафика и батареи)</string>
+    <string-array name="weather_interval_entries">
+        <item>Каждые 15 минут</item>
+        <item>Каждые 30 минут</item>
+        <item>Каждый час</item>
+        <item>Каждые 2 часа</item>
+        <item>Только вручную</item>
+    </string-array>
+    <string-array name="weather_interval_values">
+        <item>15</item>
+        <item>30</item>
+        <item>60</item>
+        <item>120</item>
+        <item>0</item>
+    </string-array>
+    
+    <string name="pref_weather_show_title">Где показывать погоду</string>
+    <string name="pref_weather_show_summary">На главном экране, в скринсейвере или в обоих местах</string>
+    <string-array name="weather_show_entries">
+        <item>На главном экране (панель сверху)</item>
+        <item>В скринсейвере (часы)</item>
+        <item>В обоих местах</item>
+    </string-array>
+    <string-array name="weather_show_values">
+        <item>home</item>
+        <item>clock</item>
+        <item>both</item>
+    </string-array>
+    <string-array name="weather_show_default">
+        <item>home</item>
+        <item>clock</item>
+    </string-array>
+
+    <!-- ===== NAVIGATION ===== -->
+    <string name="pref_focus_speed_title">Скорость фокуса</string>
+    <string name="pref_focus_speed_summary">Насколько быстро переходит подсветка между плитками</string>
+    <string-array name="focus_speed_entries">
+        <item>Медленно (плавно)</item>
+        <item>Нормально</item>
+        <item>Быстро (мгновенно)</item>
+    </string-array>
+    <string-array name="focus_speed_values">
+        <item>slow</item>
+        <item>normal</item>
+        <item>fast</item>
+    </string-array>
+    
+    <string name="pref_focus_overshoot_title">Эффект «пружины»</string>
+    <string name="pref_focus_overshoot_summary">Подсветка слегка перелетает цель и возвращается (как на Apple TV)</string>
+    
+    <string name="pref_key_repeat_title">Повтор клавиш</string>
+    <string name="pref_key_repeat_summary">Задержка и скорость автоповтора при зажатой кнопке пульта</string>
+    
+    <string name="pref_quick_access_title">Быстрые кнопки</string>
+    <string name="pref_quick_access_summary">Назначить кнопки Input, Settings, Apps, цветные кнопки пульта</string>
+    
+    <string name="pref_accessibility_title">Службы специальных возможностей</string>
+    <string name="pref_accessibility_summary">HomeKeyService (кнопка Home), InputKeyService (кнопка Input) — вкл/выкл</string>
+
+    <!-- ===== APPS ===== -->
+    <string name="pref_app_library_title">Библиотека приложений</string>
+    <string name="pref_app_library_summary">Показывать все установленные приложения, добавлять/убирать с Home одним нажатием</string>
+    
+    <string name="pref_hidden_apps_title">Скрытые приложения</string>
+    <string name="pref_hidden_apps_summary">Список приложений, которые не показываются на Home и в библиотеке</string>
+    
+    <string name="pref_sort_order_title">Сортировка приложений</string>
+    <string name="pref_sort_order_summary">По алфавиту, по использованию или ручной порядок</string>
+    <string-array name="sort_order_entries">
+        <item>По алфавиту (А–Я)</item>
+        <item>По использованию (частые сверху)</item>
+        <item>Ручной (как расставили)</item>
+    </string-array>
+    <string-array name="sort_order_values">
+        <item>alpha</item>
+        <item>usage</item>
+        <item>manual</item>
+    </string-array>
+    
+    <string name="pref_auto_add_new_title">Авто-добавление новых</string>
+    <string name="pref_auto_add_new_summary">Новые установленные приложения автоматически появляются на Home</string>
+    
+    <string name="pref_module_cards_title">Модульные карточки</string>
+    <string name="pref_module_cards_summary">Приложения могут показывать виджеты на Home (погода, календарь, медиа)</string>
+
+    <!-- ===== SYSTEM ===== -->
+    <string name="pref_language_title">Язык интерфейса</string>
+    <string name="pref_language_summary">36 языков, включая русский, английский, украинский, казахский и др.</string>
+    
+    <string name="pref_backup_title">Резервная копия настроек</string>
+    <string name="pref_backup_summary">Экспорт/импорт всех настроек в JSON файл на USB или во внутреннюю память</string>
+    
+    <string name="pref_reset_theme_title">Сбросить к теме</string>
+    <string name="pref_reset_theme_summary">Убрать все настройки, сделанные на ТВ, вернуть дефолты текущей темы</string>
+    
+    <string name="pref_factory_reset_title">Полный сброс</string>
+    <string name="pref_factory_reset_summary">Вернуть все настройки к заводским (как при первой установке)</string>
+    
+    <string name="pref_about_title">О приложении</string>
+    <string name="pref_about_summary">Версия, лицензии, политика конфиденциальности, открытый исходный код</string>
+    
+    <string name="pref_change_home_title">Сменить домашний экран</string>
+    <string name="pref_change_home_summary">Открыть системный выбор лаунчера (вернуть стоковый или выбрать другой)</string>
+
+    <!-- ===== DIALOGS & TOASTS ===== -->
+    <string name="dialog_title_theme_select">Выбор темы</string>
+    <string name="dialog_theme_builtin">Встроенные темы</string>
+    <string name="dialog_theme_custom">Своя тема</string>
+    <string name="dialog_theme_reset">Сбросить к встроенной</string>
+    
+    <string name="dialog_wallpaper_picker">Выбор обоев</string>
+    <string name="dialog_wallpaper_gallery">Галерея темы</string>
+    <string name="dialog_wallpaper_custom">Свои фото</string>
+    <string name="dialog_wallpaper_none">Без обоев</string>
+    <string name="dialog_wallpaper_dim">Затемнение: %1$d%%</string>
+    
+    <string name="dialog_dock_editor">Редактор дока</string>
+    <string name="dialog_dock_hint_drag">Зажмите OK на приложении, чтобы перетащить. Стрелки — двигать, Back — отпустить.</string>
+    <string name="dialog_dock_hint_slot">Выберите слот в доке (1–7) и нажмите OK.</string>
+    
+    <string name="dialog_location_search">Поиск города</string>
+    <string name="dialog_location_gps">Использовать GPS</string>
+    <string name="dialog_location_network">Определить по сети</string>
+    <string name="dialog_location_manual">Ввести вручную</string>
+    <string name="dialog_location_not_found">Город не найден. Попробуйте другой запрос.</string>
+    
+    <string name="dialog_api_key_title">API ключ</string>
+    <string name="dialog_api_key_hint">Введите ключ или отсканируйте QR-код приложением на телефоне</string>
+    <string name="dialog_api_key_qr">Сканировать QR-код</string>
+    <string name="dialog_api_key_test">Проверить ключ</string>
+    <string name="dialog_api_key_valid">Ключ действителен ✓</string>
+    <string name="dialog_api_key_invalid">Неверный ключ или превышен лимит</string>
+    
+    <string name="dialog_timezone_search">Поиск часового пояса</string>
+    <string name="dialog_timezone_auto">Авто (по геолокации)</string>
+    
+    <string name="dialog_backup_export">Экспорт настроек</string>
+    <string name="dialog_backup_import">Импорт настроек</string>
+    <string name="dialog_backup_saved">Настройки сохранены в %1$s</string>
+    <string name="dialog_backup_loaded">Настройки загружены из %1$s</string>
+    <string name="dialog_backup_error">Ошибка: %1$s</string>
+    
+    <string name="dialog_reset_confirm">Сбросить все настройки к теме «%1$s»?\nВаши изменения на ТВ будут утеряны.</string>
+    <string name="dialog_factory_reset_confirm">ВЕРНУТЬ ВСЕ НАСТРОЙКИ К ЗАВОДСКИМ?\nЭто действие нельзя отменить.</string>
+    
+    <string name="toast_theme_applied">Тема «%1$s» применена</string>
+    <string name="toast_wallpaper_applied">Обои изменены</string>
+    <string name="toast_dock_saved">Док сохранён</string>
+    <string name="toast_location_set">Город установлен: %1$s</string>
+    <string name="toast_weather_enabled">Погода включена (%1$s)</string>
+    <string name="toast_weather_disabled">Погода отключена</string>
+    <string name="toast_api_key_saved">API ключ сохранён</string>
+    <string name="toast_backup_exported">Настройки экспортированы</string>
+    <string name="toast_backup_imported">Настройки импортированы</string>
+    <string name="toast_settings_reset">Настройки сброшены</string>
+    
+    <string name="error_no_network">Нет интернета. Проверьте подключение.</string>
+    <string name="error_weather_fetch">Не удалось получить погоду: %1$s</string>
+    <string name="error_location_permission">Нет доступа к геолокации. Включите в настройках ТВ.</string>
+    <string name="error_api_limit">Превышен лимит запросов. Попробуйте позже.</string>
+
+    <!-- ===== ONBOARDING ===== -->
+    <string name="onboarding_title">Добро пожаловать в CleanYourTV!</string>
+    <string name="onboarding_description">Чистый домашний экран в стиле Apple TV для вашего Android TV. Без рекламы, трекинга и лишних рекомендаций.\n\nНажмите кнопку ниже, чтобы выбрать CleanYourTV как основной лаунчер.</string>
+    <string name="onboarding_step1">Нажмите «Выбрать Home»</string>
+    <string name="onboarding_step2">В системном окне выберите CleanYourTV → «Всегда»</string>
+    <string name="onboarding_step3">Готово! Настройте лаунчер удержанием OK на Настройках</string>
+    <string name="onboarding_choose_home">Выбрать Home</string>
+    <string name="onboarding_enable_stock">Включить стоковый лаунчер</string>
+    <string name="onboarding_skip">Пропустить (потом настрою)</string>
+    <string name="onboarding_done_title">Готово! 🎉</string>
+    <string name="onboarding_done_desc">CleanYourTV теперь ваш основной домашний экран.\nУдерживайте OK на плитке Настроек для входа в меню настроек.</string>
+    <string name="onboarding_continue">Продолжить</string>
+    <string name="onboarding_stock_not_found">Стоковый лаунчер не найден или уже включен</string>
+    <string name="onboarding_version">CleanYourTV v4.0.0 • MIT License • github.com/Gathin23/cleanyourtv</string>
+
+    <!-- ===== ABOUT SCREEN ===== -->
+    <string name="about_version">Версия %1$s (%2$d)</string>
+    <string name="about_opensource">Открытый исходный код (MIT)</string>
+    <string name="about_github">GitHub: github.com/Gathin23/cleanyourtv</string>
+    <string name="about_privacy">Политика конфиденциальности</string>
+    <string name="about_licenses">Лицензии сторонних библиотек</string>
+    <string name="about_translations">Переводы: 36 языков от сообщества</string>
+    <string name="about_thanks">Спасибо всем контрибьюторам и тестерам!</string>
+
+</resources>

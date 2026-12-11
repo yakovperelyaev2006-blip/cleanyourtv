@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <Preference
+        android:key="pref_dock_apps"
+        android:title="@string/pref_dock_apps_title"
+        android:summary="@string/pref_dock_apps_summary"
+        android:icon="@drawable/ic_dock_edit" />
+
+    <ListPreference
+        android:key="pref_dock_slots"
+        android:title="@string/pref_dock_slots_title"
+        android:summary="@string/pref_dock_slots_summary"
+        android:entries="@array/dock_slots_entries"
+        android:entryValues="@array/dock_slots_values"
+        android:defaultValue="4"
+        android:icon="@drawable/ic_grid" />
+
+    <SwitchPreferenceCompat
+        android:key="pref_dock_autofill"
+        android:title="@string/pref_dock_autofill_title"
+        android:summary="@string/pref_dock_autofill_summary"
+        android:defaultValue="true"
+        android:icon="@drawable/ic_autofill" />
+
+</PreferenceScreen>
